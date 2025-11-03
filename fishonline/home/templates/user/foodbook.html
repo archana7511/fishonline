@@ -1,0 +1,67 @@
+
+
+
+
+
+{% extends "user/header.html" %}
+{% block content %}
+{% load static %}
+
+<h2 class="text-center text-primary mb-4">Food Details</h2>
+
+<div class="container">
+    <div class="row">
+        <!-- Food Details (Left Side) -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm rounded">
+                <img src="{{ food.image.url }}" alt="Food image" class="card-img-top" style="height: 250px; object-fit: cover;">
+                <div class="card-body">
+                    <h3 class="card-title text-center text-primary">{{ food.name }}</h3>
+                    <p class="card-text">{{ food.description }}</p>
+                    <p class="text-success">Price: ${{ food.price }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Form (Right Side) -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm rounded">
+                <div class="card-body">
+                    <h4 class="card-title text-center text-primary">Booking Form</h4>
+                    <form action="" method="POST">
+                        {% csrf_token %}
+
+                        <!-- Quantity -->
+                        <div class="form-group mb-3">
+                            <label for="quantity">Quantity</label>
+                            <input type="number" id="quantity" name="quantity" class="form-control" min="1" max="{{ food.available_quantity }}" value="1" required>
+                        </div>
+
+                        <h5>Make Payment</h5>
+                        <!-- Credit Card Information -->
+                        <div class="form-group mb-3">
+                            <label for="card-number">Card Number</label>
+                            <input type="text" id="card-number" name="card_number" class="form-control" placeholder="1234 5678 9012 3456" required>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" name="cvv" class="form-control" placeholder="123" required>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="expiry-date">Expiry Date</label>
+                            <input type="month" id="expiry-date" name="expiry_date" class="form-control" required>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-primary btn-block">Buy Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
+
+
+

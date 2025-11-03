@@ -1,0 +1,71 @@
+{% extends "distributor/header.html" %}
+{% load static %}
+{% block content %}
+
+<h2>Assigned Works</h2>
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <h3 class="text-center py-4 mb-4 text-primary"><b>Assigned Works</b></h3>
+            {% if messages %}
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+                {% for message in messages %}
+                    {{ message }}
+                {% endfor %}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endif %}
+            <div class="row">
+                {% for work in data %}
+                    <div class="col-md-6 mb-4">
+                        <div class="card border-primary rounded shadow-sm hover-shadow">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">{{ work.order.fish.name }} - {{ work.order.food.name }}-Quantity {{ work.order.quantity }}</h5>
+                            </div>
+                            <div class="card-body">
+                                <h6 class="card-title"><strong>User:</strong> <span class="text-muted"><b>{{ work.order.user.name }}</b></span></h6>
+                                <p class="card-text"><strong>Address:</strong> <span class="text-muted">{{ work.order.user.address }}</span></p>
+                                <p class="card-text"><strong>Phone:</strong> <span class="text-muted">{{ work.order.user.phone_number }}</span></p>
+                                <p class="card-text"><strong>Service Date:</strong> <span class="text-muted">{{ work.order.date|date:"F d, Y" }}</span></p>
+                            </div>
+                            <div class="card-footer d-flex justify-content-between align-items-center">
+                                <span class="badge {% if work.status == 'Completed' %}bg-danger{% else %}bg-success{% endif %} text-white p-2">{{ work.status }}</span>
+                                <button onclick="toggleReplyForm('fdiv-{{ forloop.counter }}')" class="btn btn-outline-primary btn-sm">Set Status</button>
+                            </div>
+                            <div id="fdiv-{{ forloop.counter }}" class="reply-form" style="display: none; padding: 15px; background-color: #f8f9fa;">
+                                <form method="post" action="{% url 'status' %}">
+                                    {% csrf_token %}
+                                    <!-- Hidden input for work ID -->
+                                    <input type="text" name="id" value="{{ work.id }}">
+                                    
+                                    <div class="mb-3">
+                                        <label for="status-select-{{ forloop.counter }}" class="form-label">Select Status:</label>
+                                        <select class="form-select" id="status-select-{{ forloop.counter }}" name="status">
+                                            <option value="" disabled selected>Choose...</option>
+                                            <option value="In Progress" {% if work.status == "In Progress" %}selected{% endif %}>In Progress</option>
+                                            <option value="Completed" {% if work.status == "Completed" %}selected{% endif %}>Completed</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-success btn-sm">Submit</button>
+                                </form>
+                            </div>
+                            
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="alert alert-warning text-center w-100">No assigned works available.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleReplyForm(id) {
+        const form = document.getElementById(id);
+        form.style.display = form.style.display === "none" ? "block" : "none";
+    }
+</script>
+
+{% endblock content %}

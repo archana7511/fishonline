@@ -1,0 +1,63 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block content %}
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aquarium Fishes for Sale</title>
+<!-- Bootstrap CSS -->
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- Heading for the page -->
+    <div class="row my-5">
+      <div class="col-md-12 text-center">
+        <h2>Premium Aquarium Fishes for Sale</h2>
+        <p>Browse our collection of beautiful, healthy, and vibrant aquarium fishes, available for purchase today!</p>
+      </div>
+    </div>
+
+    <!-- Row for showcasing aquarium fishes -->
+    <div class="row">
+      <!-- Fish 1 -->
+      <div class="col-md-4 text-center">
+        <img src="{% static 'user/img/image2.jpg' %}"  class="img-fluid" alt="Betta Fish" style="width: 100%; height: 200px; object-fit: cover;">
+        <h4>Betta Fish</h4>
+        <p>Colorful and vibrant, Betta Fish are perfect for smaller aquariums. Known for their beautiful fins and peaceful nature.</p>
+      </div>
+    
+    
+
+
+
+ <!-- Fish 6 -->
+      <div class="col-md-4 text-center">
+        <img src="{% static 'user/img/image2.webp' %}"  class="img-fluid" alt="Neon Tetra" style="width: 100%; height: 200px; object-fit: cover;">
+        <h4>Neon Tetra</h4>
+        <p>These small and peaceful fish are ideal for community tanks. Their glowing colors add life to any aquarium.</p>
+      </div>
+
+      <!-- Fish 7 -->
+      <div class="col-md-4 text-center">
+        <img src="{% static 'user/img/image1.jpg' %}"  class="img-fluid" alt="Goldfish" style="width: 100%; height: 200px; object-fit: cover;">
+        <h4>Gold fish</h4>
+        <p>Goldfish are classic aquarium favorites known for their easy care and beauty. Available in a variety of colors and sizes.</p>
+      </div>
+    </div>
+
+    <!-- Call to action -->
+    <div class="row my-5">
+      <div class="col-md-12 text-center">
+        <a href="" class="btn btn-primary">Shop Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS, Popper.js, and jQuery -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+{% endblock content %}

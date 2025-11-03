@@ -1,0 +1,53 @@
+{% extends "user/header.html" %}
+{% block content %}
+{% load static %}
+
+<div class="col-5 m-auto">
+    {% if messages %}
+    <div id="messages-container">
+        {% for message in messages %}
+            <h6 class="alert alert-success p-2">{{ message }}</h6>
+        {% endfor %}
+    </div>
+    <script>
+        setTimeout(() => {
+            const container = document.getElementById('messages-container');
+            if (container) {
+                container.style.display = 'none';
+            }
+        }, 1500); 
+    </script>
+    {% endif %}
+</div>
+
+<h2 style="color: black; text-align: center;">Food List</h2>
+
+<div class="container mt-4">
+    <div class="row">
+        {% for food in data %}
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <!-- Image -->
+                <img src="{{ food.image.url }}" alt="Food image" class="card-img-top" style="height: 250px; object-fit: cover;">
+
+                <div class="card-body">
+                    <!-- Food Name -->
+                    <h5 class="card-title">{{ food.name }}</h5>
+
+                    <!-- Food Description -->
+                    <p class="card-text">{{ food.description }}</p>
+
+                    <!-- Price and Quantity -->
+                    <p class="text-success">Price: ${{ food.price }}</p>
+                    <p>Available Quantity: {{ food.available_quantity }}</p>
+
+                    <!-- Book Now Button -->
+                    <a href="{% url 'foodbook' %}?food_id={{ food.food_id }}" class="btn btn-primary mt-3 px-4 py-2 rounded-pill">Book Now</a> 
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock content %}

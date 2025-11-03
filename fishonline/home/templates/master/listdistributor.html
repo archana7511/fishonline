@@ -1,0 +1,34 @@
+{% extends "master/header.html" %}
+{% block content %}
+{% load static %}
+
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">Distributor List</h2>
+
+    <table class="table table-striped table-bordered">
+        <thead class="thead-dark">
+            <tr>
+                <th>Name</th>
+                <th>Phone Number</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for distributor in data %}
+            <tr>
+                <td>{{ distributor.name }}</td>
+                <td>{{ distributor.phone_number }}</td>
+                <td>{{ distributor.email }}</td>
+                <td>{{ distributor.address }}</td>
+                <td>
+                    <a href="{% url 'dis_delete' %}?distributor_id={{ distributor.distributor_id }}" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock content %}
